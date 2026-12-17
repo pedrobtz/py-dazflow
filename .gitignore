@@ -10,3 +10,6 @@ coverage.xml
 htmlcov/
 great-docs/
 mutants/
+/docs/_quarto/
+/docs/_site/
+/docs/.cache/

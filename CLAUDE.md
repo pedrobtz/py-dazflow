@@ -77,8 +77,8 @@ default pipeline ends at diagnose.
 `Project.replay` and `dazflow replay`. The default pipeline ends at report,
 every 0.1.0 step.
 
-2026-11-26, Stage 12: the documentation site (`great-docs.yml`,
-`user_guide/`, `.github/workflows/docs.yml`), deployed to
+2026-11-26, Stage 12: the documentation site (`docs/great-docs.yml`,
+`docs/user_guide/`, `.github/workflows/docs.yml`), deployed to
 <https://pedrobtz.github.io/py-dazflow/>.
 
 2026-11-26, Stage 13: `.agents/assurance.md`, mutation testing (mutmut,
@@ -116,8 +116,8 @@ uv add --dev '<pkg>>=<lowest>'                # a dev-group tool
 uv run --resolution lowest-direct --isolated --all-extras --python 3.12 pytest
 uv run --all-extras mutmut run   # mutation testing (slow; [tool.mutmut]); then `mutmut results`
 HYPOTHESIS_PROFILE=full uv run pytest   # ten times the hypothesis examples, as the full profile
-uv run --python 3.13 --with great-docs==0.17.0 great-docs build    # site into great-docs/_site
-uv run --python 3.13 --with great-docs==0.17.0 great-docs preview  # serve it locally
+uv run --python 3.13 --with great-docs==0.18.0 great-docs build    # site into docs/_site
+uv run --python 3.13 --with great-docs==0.18.0 great-docs preview  # serve it locally
 ```
 
 The site build needs Quarto 1.11.9 on `PATH` (the `Docs` workflow installs
@@ -264,8 +264,8 @@ To be written as stages land; see `.agents/design.md` §4 for the layers
   pydantic fields); the fingerprint's canonical form is design §5.1.1.
   Changing what it hashes means a new format and new stored hashes.
 
-- The documentation site is `great-docs.yml` (API reference groups),
-  `README.md` (home page), `user_guide/*.qmd` and the docstrings (numpy
+- The documentation site is `docs/great-docs.yml` (API reference groups),
+  `README.md` (home page), `docs/user_guide/*.qmd` and the docstrings (numpy
   parser). A new public name goes into a `reference` group, or
   `tests/test_docs.py` fails. Guide output is pasted from real runs, and
   `tests/test_guide.py` runs every Python block of `get-started.qmd`,

@@ -1,8 +1,8 @@
 """The guide's code runs: every Python block of a page, in order, on the example project.
 
-`user_guide/get-started.qmd` runs in a folder holding a copy of
+`docs/user_guide/get-started.qmd` runs in a folder holding a copy of
 `examples/loss-rate` (what `dazflow init loss-rate` writes). In
-`user_guide/writing-a-plugin.qmd` the code is a contract: a block whose first
+`docs/user_guide/writing-a-plugin.qmd` the code is a contract: a block whose first
 line is ``# <file>.py`` is a file the reader writes, the ``toml`` block is the
 entry point that installs it, the ``yaml`` block is merged into the
 project's configuration, and the contract class it shows must pass.
@@ -25,7 +25,7 @@ from dazflow import models
 from dazflow.core import ENTRY_POINT_GROUP
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDE = ROOT / "user_guide"
+GUIDE = ROOT / "docs" / "user_guide"
 FENCE = re.compile(r"^```(\w*)\n(.*?)^```$", re.DOTALL | re.MULTILINE)
 FILE = re.compile(r"^# ([\w/]+\.py)\n")
 

@@ -1,6 +1,6 @@
 name: Docs
 
-# Builds the great-docs site (great-docs.yml, README.md, user_guide/, the
+# Builds the great-docs site (docs/great-docs.yml, README.md, docs/user_guide/, the
 # docstrings) on every pull request and push to main; pushes to main deploy it
 # to GitHub Pages (environment github-pages). great-docs runs through
 # `uv run --with`, not as a project dependency. The guide's code is run by
@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  GREAT_DOCS_VERSION: "0.17.0"
+  GREAT_DOCS_VERSION: "0.18.0"
   QUARTO_VERSION: "1.11.9"
   UV_PYTHON_DOWNLOADS: automatic
 
@@ -47,14 +47,16 @@ jobs:
         run: |
           # great-docs only warns on a great-docs.yml it cannot parse, and falls
           # back to an auto-generated reference; griffe reports a docstring the
-          # numpy parser misreads as <file>.py:<line>: <problem>.
-          if grep -E 'Error parsing great-docs.yml|\.py:[0-9]+: ' build.log; then
+          # numpy parser misreads as <file>.py:<line>: <problem>. Python's own
+          # `<file>.py:<line>: UserWarning: ...` lines (great-docs 0.18 warns
+          # about reference pages that differ only by case) are not parse errors.
+          if grep -E 'Error parsing great-docs.yml|\.py:[0-9]+: ' build.log | grep -vE '\.py:[0-9]+: [A-Za-z]*Warning: '; then
             echo "::error::great-docs.yml or a docstring does not parse (see above)."
             exit 1
           fi
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: great-docs/_site
+          path: docs/_site
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

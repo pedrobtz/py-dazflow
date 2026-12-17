@@ -38,7 +38,7 @@ PUBLIC = [
 
 
 def reference() -> list[str]:
-    config = yaml.safe_load((ROOT / "great-docs.yml").read_text(encoding="utf-8"))
+    config = yaml.safe_load((ROOT / "docs" / "great-docs.yml").read_text(encoding="utf-8"))
     return [name for group in config["reference"] for name in group["contents"]]
 
 
@@ -95,7 +95,7 @@ def test_every_public_name_is_in_a_reference_group(modname):
 
 
 def test_the_reference_has_a_group_per_layer():
-    config = yaml.safe_load((ROOT / "great-docs.yml").read_text(encoding="utf-8"))
+    config = yaml.safe_load((ROOT / "docs" / "great-docs.yml").read_text(encoding="utf-8"))
     titles = [g["title"] for g in config["reference"]]
     for layer in ["Core", "Readers", "Model forms", "Evaluation", "Rendering", "Step: ingest"]:
         assert any(t.startswith(layer) for t in titles), layer
@@ -103,7 +103,9 @@ def test_the_reference_has_a_group_per_layer():
 
 
 def test_the_documentation_url_is_the_site_and_the_readme_links_it():
-    site = yaml.safe_load((ROOT / "great-docs.yml").read_text(encoding="utf-8"))["site_url"]
+    site = yaml.safe_load((ROOT / "docs" / "great-docs.yml").read_text(encoding="utf-8"))[
+        "site_url"
+    ]
     urls = dict(
         u.split(", ", 1) for u in importlib.metadata.metadata("dazflow").get_all("Project-URL")
     )

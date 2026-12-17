@@ -62,7 +62,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.sdist]
-exclude = [".agents", ".github", "CLAUDE.md", "uv.lock", ".python-version", "great-docs.yml", "user_guide"]
+exclude = [".agents", ".github", "CLAUDE.md", "uv.lock", ".python-version", "docs"]
 
 [dependency-groups]
 dev = [
