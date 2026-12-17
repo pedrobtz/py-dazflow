@@ -47,8 +47,10 @@ jobs:
         run: |
           # great-docs only warns on a great-docs.yml it cannot parse, and falls
           # back to an auto-generated reference; griffe reports a docstring the
-          # numpy parser misreads as <file>.py:<line>: <problem>.
-          if grep -E 'Error parsing great-docs.yml|\.py:[0-9]+: ' build.log; then
+          # numpy parser misreads as <file>.py:<line>: <problem>. Python's own
+          # `<file>.py:<line>: UserWarning: ...` lines (great-docs 0.18 warns
+          # about reference pages that differ only by case) are not parse errors.
+          if grep -E 'Error parsing great-docs.yml|\.py:[0-9]+: ' build.log | grep -vE '\.py:[0-9]+: [A-Za-z]*Warning: '; then
             echo "::error::great-docs.yml or a docstring does not parse (see above)."
             exit 1
           fi
