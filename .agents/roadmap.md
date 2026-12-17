@@ -14,7 +14,7 @@ release replaces the CRAN submission.
 
 As of 2026-11-25 the repository has no commits. It holds
 `.agents/design.md`, this roadmap, `CLAUDE.md` and an unexecuted
-`user_guide/get-started.qmd`. No `pyproject.toml`, source, tests or CI.
+`docs/user_guide/get-started.qmd`. No `pyproject.toml`, source, tests or CI.
 
 ## Scope of 0.1.0
 
@@ -777,16 +777,16 @@ pytest-xdist, a dev-group addition (CI policy).
 
 **Work.**
 
-- `great-docs.yml`: home page from the README, API reference grouped by
+- `docs/great-docs.yml`: home page from the README, API reference grouped by
   layer (core, components, steps, pipeline).
-- `user_guide/`: Get started run for real with pasted output, Command
+- `docs/user_guide/`: Get started run for real with pasted output, Command
   line, Writing a plugin.
 - `.github/workflows/docs.yml`: build on pull requests, deploy to GitHub
   Pages on pushes to `main`; `Documentation` in `project.urls`.
 
 **Tests.**
 
-- Guide code: every Python block in `user_guide/get-started.qmd` runs
+- Guide code: every Python block in `docs/user_guide/get-started.qmd` runs
   against the example project, in `tests/test_guide.py`.
 
 **Exit criteria.**
@@ -809,7 +809,7 @@ installed through its own `dazflow.plugins` entry point and passes
 `ModelContract`. The Command line page's output is pasted, not rerun; the
 CLI's behaviour is tested in `tests/cli/`. The `Docs` workflow has no tests
 job (as in `py-dazdiff`), but fails when the build log shows a docstring
-the numpy parser misreads or a `great-docs.yml` it cannot parse (great-docs
+the numpy parser misreads or a `docs/great-docs.yml` it cannot parse (great-docs
 only warns, and falls back to an auto-generated reference). The site is served only after the merge's
 deploy, so the second exit criterion is checked on `main`.
 
