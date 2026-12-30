@@ -75,84 +75,49 @@ jobs:
           echo "Profile: $profile"
           echo "profile=$profile" >> "$GITHUB_OUTPUT"
 
-  lint:
-    needs: changes
-    if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          python-version: "3.13"
-      # The dev group alone: ruff needs neither the package nor its dependencies.
-      - run: uv run --frozen --only-group dev ruff check .
-      - run: uv run --frozen --only-group dev ruff format --check .
-
+  # Lint and pytest are in https://github.com/pedrobtz/py-actions.
+  #
+  # pytest-randomly shuffles the tests and prints the seed in the header; rerun
+  # a failure in the same order with `--randomly-seed=<seed>`. With `-n auto`
+  # (pytest-xdist) the seed reaches every worker.
+  # The coverage floor: Stage 14 reached 98.6% (design D47).
   quick:
     needs: changes
     if: needs.changes.outputs.code == 'true' && needs.changes.outputs.profile == 'quick'
-    name: test (quick, ubuntu-latest, 3.13)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          python-version: "3.13"
-      # pytest-randomly shuffles the tests and prints the seed in the header;
-      # rerun a failure in the same order with `--randomly-seed=<seed>`. The tests
-      # run in parallel (pytest-xdist) to stay inside the five-minute budget; the
-      # seed reaches every worker.
-      # The coverage floor: Stage 14 reached 98.6% (design D47).
-      - run: >-
-          uv run --frozen --all-extras pytest -n auto --cov=dazflow
-          --cov-report=term-missing --cov-fail-under=98
-        env:
-          HYPOTHESIS_PROFILE: quick
+    uses: pedrobtz/py-actions/.github/workflows/tests.yml@v1
+    with:
+      linux: '["3.13"]'
+      uv-args: --all-extras
+      pytest-args: -n auto --cov=dazflow --cov-report=term-missing --cov-fail-under=98
+      env: HYPOTHESIS_PROFILE=quick
 
   test:
     needs: changes
     if: needs.changes.outputs.code == 'true' && needs.changes.outputs.profile == 'full'
-    name: test (${{ matrix.os }}, ${{ matrix.python }})
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        python: ["3.12", "3.13", "3.14"]
-        # macOS runners are scarce on the shared account, so macOS runs the
-        # oldest and newest Python only.
-        exclude:
-          - { os: macos-latest, python: "3.13" }
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          python-version: ${{ matrix.python }}
-      - run: uv run --frozen --all-extras pytest --cov=dazflow --cov-report=term-missing
-        env:
-          HYPOTHESIS_PROFILE: full
+    uses: pedrobtz/py-actions/.github/workflows/tests.yml@v1
+    with:
+      linux: '["3.12", "3.13", "3.14"]'
+      windows: '["3.12", "3.13", "3.14"]'
+      # macOS runners are scarce on the shared account, so macOS runs the oldest
+      # and newest Python only.
+      macos: '["3.12", "3.14"]'
+      uv-args: --all-extras
+      pytest-args: --cov=dazflow --cov-report=term-missing
+      env: HYPOTHESIS_PROFILE=full
 
+  # matplotlib 3.8.4 skips four step-figure snapshots (gap #42), and syrupy
+  # 4.6 counts a skipped test's snapshot as unused, which fails the run:
+  # here only, unused snapshots warn.
   lowest:
     needs: changes
     if: needs.changes.outputs.code == 'true' && needs.changes.outputs.profile == 'full'
-    name: test (lowest direct dependencies, 3.12)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          python-version: "3.12"
-      # matplotlib 3.8.4 skips four step-figure snapshots (gap #42), and syrupy
-      # 4.6 counts a skipped test's snapshot as unused, which fails the run:
-      # here only, unused snapshots warn.
-      - run: uv run --resolution lowest-direct --isolated --all-extras pytest --snapshot-warn-unused
-        env:
-          HYPOTHESIS_PROFILE: full
-      - name: Versions resolved
-        run: >-
-          uv run --resolution lowest-direct --isolated --all-extras python -c
-          "import numpy, pandas, scipy, statsmodels, arch;
-          print({m.__name__: m.__version__ for m in (numpy, pandas, scipy, statsmodels, arch)})"
+    uses: pedrobtz/py-actions/.github/workflows/tests.yml@v1
+    with:
+      lint: false # `test` does that
+      lowest: "3.12"
+      uv-args: --all-extras
+      pytest-args: --snapshot-warn-unused
+      env: HYPOTHESIS_PROFILE=full
 
   core:
     needs: changes

@@ -128,6 +128,8 @@ Python 3.12 and passes the lowest-direct run above (design D15).
 `uv.lock` is committed and CI runs with `--frozen`, so relock (`uv lock`)
 whenever `pyproject.toml` changes.
 
+Lint and pytest come from the shared `tests.yml` of
+[`py-actions`](https://github.com/pedrobtz/py-actions).
 CI (`.github/workflows/ci.yml`): pull requests run `quick` (lint, then
 pytest with every extra and coverage on Ubuntu / 3.13); pushes to `main`,
 manual runs and pull requests labelled `full-ci` run `full` (the matrix,
