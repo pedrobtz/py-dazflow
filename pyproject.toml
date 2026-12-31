@@ -1,6 +1,6 @@
 [project]
 name = "dazflow"
-version = "0.1.0"
+version = "0.1.1.dev0"
 description = "A time-series modelling workflow whose every step returns tables, figures and findings ready for a model document."
 readme = "README.md"
 authors = [

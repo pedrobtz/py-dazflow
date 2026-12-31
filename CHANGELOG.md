@@ -1,5 +1,7 @@
 # Changelog
 
+## Unreleased
+
 ## 0.1.0 (2026-11-26)
 
 The first release. `dazflow` runs the workflow around a time-series model

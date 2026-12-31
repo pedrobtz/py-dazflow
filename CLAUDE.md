@@ -15,8 +15,14 @@ configuration, gates, run record and house-style rendering. It does not
 generate scenarios, ship deep-learning models in core, choose the final
 model on its own, or contain a language model.
 
-Like `py-dazdiff`, this is a Python package, so the r-skills shared rules
-(R package, CRAN, testthat) do not apply and are not imported.
+## Shared conventions
+
+<!-- r-skills: shared-rules -->
+
+The shared rules come from the [r-skills](https://github.com/pedrobtz/r-skills)
+plugin's `rules/`, loaded at session start because of the marker above: the
+common part and the Python part. Never copy them here. Where this file and a
+shared rule disagree, this file wins. Cloud sessions run without them.
 
 ## Where things are decided
 
